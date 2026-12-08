@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16
+    container_name: tbd-db
+    environment:
+      POSTGRES_PASSWORD: student
+      POSTGRES_DB: bigdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data:/data:ro
+      - pgdata:/var/lib/postgresql/data
+
+  metabase:
+    image: metabase/metabase:latest
+    container_name: tbd-metabase
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
+    ports:
+      - "3000:3000"
+    volumes:
+      - metabase_data:/metabase-data
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
+  metabase_data:
